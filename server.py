@@ -17,11 +17,13 @@ from datetime import datetime, timedelta
 import database as db
 import tmdb_client as tmdb
 import obsidian_export as obs
+from paths import POSTERS_DIR
 
 # Initialisation de la base
 db.init_db()
 
-PORT = 8080
+HOST = os.getenv("LB_LISTEN_HOST", "127.0.0.1")
+PORT = int(os.getenv("LB_LISTEN_PORT", "8080"))
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 os.makedirs(STATIC_DIR, exist_ok=True)
@@ -62,6 +64,13 @@ class CineTriageHandler(SimpleHTTPRequestHandler):
             except Exception:
                 return {}
         return {}
+
+    def translate_path(self, path):
+        # Les affiches peuvent vivre hors de static/ (volume Docker) : on les sert depuis POSTERS_DIR
+        clean = urlparse(path).path
+        if clean.startswith("/posters/"):
+            return os.path.join(POSTERS_DIR, os.path.basename(clean))
+        return super().translate_path(path)
 
     def do_OPTIONS(self):
         self.send_response(200)
@@ -437,9 +446,9 @@ class CineTriageHandler(SimpleHTTPRequestHandler):
         return self.send_error_json("Route inconnue", 404)
 
 def run_server():
-    server_address = ("127.0.0.1", PORT)
+    server_address = (HOST, PORT)
     httpd = HTTPServer(server_address, CineTriageHandler)
-    print(f"Serveur Movie Database actif sur http://localhost:{PORT}")
+    print(f"Serveur Movie Database actif sur http://{HOST}:{PORT} (base : {db.DB_PATH})", flush=True)
     httpd.serve_forever()
 
 if __name__ == "__main__":

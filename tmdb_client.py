@@ -5,7 +5,7 @@ import calendar
 import concurrent.futures
 from datetime import datetime, timedelta
 
-CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
+from paths import CONFIG_PATH
 
 TMDB_GENRES = {
     28: "Action",

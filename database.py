@@ -2,7 +2,7 @@ import sqlite3
 import os
 from datetime import datetime
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cinetrack.db")
+from paths import DB_PATH, POSTERS_DIR
 
 def get_connection():
     conn = sqlite3.connect(DB_PATH, timeout=30.0)
@@ -87,7 +87,6 @@ def init_db():
         """)
         conn.commit()
 
-POSTERS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "posters")
 
 def _format_movie_row(row) -> dict:
     """Formate une ligne de film en résolvant le poster en local ou en w342."""

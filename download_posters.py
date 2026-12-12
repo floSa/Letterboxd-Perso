@@ -13,8 +13,7 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cinetrack.db")
-POSTERS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "posters")
+from paths import DB_PATH, POSTERS_DIR
 
 def download_single_poster(item, size="w342"):
     tmdb_id, title, poster_url = item

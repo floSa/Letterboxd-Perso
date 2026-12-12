@@ -11,7 +11,7 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-POSTERS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "posters")
+from paths import POSTERS_DIR
 ZIP_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "posters_offline.zip")
 
 def zip_posters(keep_files=True):
