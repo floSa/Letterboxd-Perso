@@ -1,0 +1,32 @@
+.git
+.gitignore
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+config.json
+# Donnees : jamais dans l'image (volume /app/data)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.bak
+static/posters/
+*.zip
+# Inutile a l'execution
+docs/
+components/
+*.bat
+make_demo_gif.py
+test_core.py
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+Dockerfile
+docker-compose.yml
+README.md

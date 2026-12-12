@@ -24,3 +24,7 @@ static/posters/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Docker : donnees locales du volume et secrets
+data/
+.env

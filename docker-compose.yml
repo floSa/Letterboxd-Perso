@@ -1,0 +1,20 @@
+# Lancement identique sur le PC et sur le homelab (qui fait un `extends:` du service `app`).
+# Variables : voir la section « Avec Docker » du README (fichier .env facultatif).
+services:
+  app:
+    build: .
+    image: letterboxd-perso:local
+    ports:
+      - "${LB_BIND:-127.0.0.1}:${LB_PORT:-8013}:8013"
+    volumes:
+      - "${LB_DATA:-./data}:/app/data"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Fixes : le conteneur ecoute toujours sur 8013, donnees dans /app/data
+      LB_DATA_DIR: /app/data
+      LB_LISTEN_HOST: 0.0.0.0
+      LB_LISTEN_PORT: "8013"
+    restart: unless-stopped
+    mem_limit: 256m
