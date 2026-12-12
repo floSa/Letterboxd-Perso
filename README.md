@@ -101,6 +101,30 @@ python server.py
 ```
 - L'application est immédiatement accessible à l'adresse suivante : `http://localhost:8080`.
 
+### Avec Docker
+Même lancement sur le PC et sur un serveur : un seul service compose, `app`, qui écoute dans le conteneur sur le port `8013`. Les données ne sont jamais dans l'image : elles vivent dans le volume `/app/data` (`cinetrack.db`, `posters/`, `config.json`).
+
+```bash
+# Premiere fois : y mettre la base existante (arreter server.py avant, pour copier aussi le -wal)
+mkdir -p data && cp cinetrack.db* data/
+# Facultatif : cle TMDb et reglages
+cp .env.example .env
+
+docker compose up -d --build     # http://127.0.0.1:8013
+docker compose ps                # etat (healthy)
+docker compose logs -f app
+docker compose down
+```
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `LB_BIND` | `127.0.0.1` | Adresse de l'hôte sur laquelle le port est publié |
+| `LB_PORT` | `8013` | Port publié sur l'hôte |
+| `LB_DATA` | `./data` | Dossier de l'hôte monté sur `/app/data` |
+| `TMDB_API_KEY` | *(vide)* | Clé v3 ou jeton v4 TMDb (sinon `config.json` dans le dossier de données) |
+
+Hors Docker, les mêmes réglages existent pour `server.py` : `LB_DATA_DIR` (dossier unique des données ; sans elle, tout reste à la racine comme avant), `LB_LISTEN_HOST` (`127.0.0.1`) et `LB_LISTEN_PORT` (`8080`). Santé : `GET /api/stats`.
+
 ---
 
 ## Gestion des affiches (Cache local & Hors-ligne)
